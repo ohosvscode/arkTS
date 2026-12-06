@@ -68,6 +68,26 @@
 
 ## 配置
 
+### 快速配置 SDK
+
+先打开一个 ArkTS 项目。如果扩展已经通过 `local.properties` 或 SDK 管理功能识别到 SDK，就不需要重复填写路径。需要手动配置时：
+
+1. **OpenHarmony SDK**：设置 `ets.sdkPath`，指向 DevEco Studio 安装目录下的 `sdk/default/openharmony`（或你实际使用的 OpenHarmony SDK 目录）。
+2. **HarmonyOS HMS SDK**：仅在项目使用 HMS 能力时设置 `ets.hmsPath`，对应 `sdk/default/harmony`；纯 OpenHarmony 项目可留空。
+3. **多版本 SDK 的安装根目录**：`ets.baseSdkPath` 是扩展下载和管理多个 SDK 版本的位置，不要把它当成当前项目使用的具体 SDK 路径。
+4. 修改后在命令面板执行 `ETS: 重启 ArkTS 服务器`，再检查补全和跳转是否恢复。
+
+工作区 `settings.json` 示例：
+
+```json
+{
+  "ets.sdkPath": "/absolute/path/to/sdk/default/openharmony",
+  "ets.hmsPath": "/absolute/path/to/sdk/default/harmony"
+}
+```
+
+Windows 路径在 JSON 中需要转义反斜杠，例如 `"C:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony"`。
+
 <!-- configs -->
 
 | Key                                      | Description                                                                 | Type      | Default                       |
