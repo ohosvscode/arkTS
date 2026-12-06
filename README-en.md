@@ -96,6 +96,26 @@ PR address: [https://github.com/material-extensions/vscode-material-icon-theme/p
 
 ## Configuration
 
+### Configure the SDK quickly
+
+Open an ArkTS project first. If the extension has already detected the SDK through `local.properties` or its SDK management features, you do not need to enter the paths again. For manual setup:
+
+1. **OpenHarmony SDK**: set `ets.sdkPath` to `sdk/default/openharmony` inside your DevEco Studio installation, or to the OpenHarmony SDK directory you actually use.
+2. **HarmonyOS HMS SDK**: set `ets.hmsPath` only when your project uses HMS APIs. It corresponds to `sdk/default/harmony`; leave it empty for an OpenHarmony-only project.
+3. **SDK installation root for multiple versions**: `ets.baseSdkPath` is where the extension downloads and manages multiple SDK versions. It is not the specific SDK path used by the current project.
+4. Run `ETS: Restart ETS Language Server` from the Command Palette after changing these settings, then check completion and navigation.
+
+Example workspace `settings.json`:
+
+```json
+{
+  "ets.sdkPath": "/absolute/path/to/sdk/default/openharmony",
+  "ets.hmsPath": "/absolute/path/to/sdk/default/harmony"
+}
+```
+
+Escape backslashes in Windows paths inside JSON, for example `"C:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony"`.
+
 <!-- configs -->
 
 | Key                                      | Description                                                                 | Type      | Default                       |
